@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Viana MA</title>  <!-- PWA -->  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f1f5f9;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .search-box input {
+      margin-top: 10px;
+      padding: 10px;
+      width: 80%;
+      border-radius: 8px;
+      border: none;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin-top: 10px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 15px;
+      background: #22c55e;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    .admin {
+      background: #fff;
+      padding: 15px;
+      margin: 20px;
+      border-radius: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style></head>
+<body><header>
+  <div class="logo">📍 Guia de Viana</div>
+  <p>Encontre tudo na sua cidade</p>  <div class="search-box">
+    <input type="text" id="search" placeholder="Buscar..." onkeyup="searchFunction()">
+  </div>
+</header><div class="container" id="list"></div><div class="admin">
+  <h3>Painel Admin (Seu controle)</h3>  <input type="text" id="nome" placeholder="Nome da empresa">
+  <input type="text" id="descricao" placeholder="Descrição">
+  <input type="text" id="whatsapp" placeholder="WhatsApp (5599...)">  <select id="categoria">
+    <option>Automotivo</option>
+    <option>Comida</option>
+    <option>Serviços</option>
+  </select><button class="btn" onclick="addEmpresa()">Cadastrar Empresa</button>
+
+</div><script>
+let empresas = JSON.parse(localStorage.getItem('empresas')) || [];
+
+function render() {
+  let list = document.getElementById('list');
+  list.innerHTML = '';
+
+  empresas.forEach(e => {
+    list.innerHTML += `
+      <div class="card">
+        <h2>${e.nome}</h2>
+        <p>${e.descricao}</p>
+        <a class="btn" href="https://wa.me/${e.whatsapp}">WhatsApp</a>
+      </div>
+    `;
+  });
+}
+
+function addEmpresa() {
+  let nome = document.getElementById('nome').value;
+  let descricao = document.getElementById('descricao').value;
+  let whatsapp = document.getElementById('whatsapp').value;
+
+  empresas.push({ nome, descricao, whatsapp });
+  localStorage.setItem('empresas', JSON.stringify(empresas));
+
+  render();
+}
+
+function searchFunction() {
+  let input = document.getElementById('search').value.toLowerCase();
+  let cards = document.querySelectorAll('.card');
+
+  cards.forEach(card => {
+    let text = card.innerText.toLowerCase();
+    card.style.display = text.includes(input) ? 'block' : 'none';
+  });
+}
+
+render();
+</script></body>
+</html>
